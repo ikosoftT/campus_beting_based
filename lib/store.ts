@@ -1,10 +1,24 @@
 import {DatabaseSync} from 'node:sqlite';
-import {mkdirSync} from 'node:fs';
+import {accessSync, constants, mkdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 let connection:DatabaseSync;
+function dataDir(){
+ const configured=process.env.DATA_DIR;
+ if(configured)return configured;
+ try{
+  mkdirSync('data',{recursive:true,mode:0o700});
+  accessSync('data',constants.W_OK);
+  return 'data';
+ }catch{
+  const fallback=join(tmpdir(),'student_bet_data');
+  mkdirSync(fallback,{recursive:true,mode:0o700});
+  return fallback;
+ }
+}
 export function db(){
  if(connection)return connection;
- mkdirSync('data',{recursive:true,mode:0o700});
- connection=new DatabaseSync('data/eval.sqlite');
+ connection=new DatabaseSync(join(dataDir(),'eval.sqlite'));
  connection.exec(`PRAGMA journal_mode=WAL;
  CREATE TABLE IF NOT EXISTS snapshots(key TEXT PRIMARY KEY, value TEXT NOT NULL, expires INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY, token TEXT, base INTEGER);
