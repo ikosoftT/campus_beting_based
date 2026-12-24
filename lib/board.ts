@@ -136,7 +136,7 @@ export async function board(id:number,campus:number,view='Waiting',days=1){
  return {needsSignIn,walletError,profile,promos,settlementError,feedError,fetchedAt,promo,wallet:walletSummary(id),base:Number(db().prepare('SELECT base FROM accounts WHERE id=?').get(id)?.base),total,cards:cards.map(({path,...c})=>({...c,mine:c.student===id,photo:photoUrl(c.student,path)})),bets:db().prepare('SELECT team,student,project,pick,stake,result,multiplier,created_at,settled_at FROM bets WHERE owner=? ORDER BY rowid DESC').all(id)};
 }
 export async function place(id:number,campus:number,input:{project:number;team:number;pick:string;stake:number}){
- if(!Number.isSafeInteger(input.project)||!Number.isSafeInteger(input.team)||!validStake(input.stake)||!['Pass','Fail'].includes(input.pick))throw Error('Choose a whole-number stake between 10 and 30 EC and a valid outcome.');
+ if(!Number.isSafeInteger(input.project)||!Number.isSafeInteger(input.team)||!validStake(input.stake)||!['Pass','Fail'].includes(input.pick))throw Error('Choose a whole-number stake between $10 and $30 and a valid outcome.');
  await refreshWallet(id);
  const token=await applicationToken(),p:Project=await api('projects_users/'+input.project,token);const student=(await roster(campus)).get(p.user.id);
  const c=student?card(p,student):null;

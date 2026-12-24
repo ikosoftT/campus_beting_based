@@ -34,7 +34,7 @@ export function db(){
  return connection;
 }
 export function balance(id:number){
- return Number(db().prepare(`SELECT ROUND(base + COALESCE((SELECT SUM(CASE WHEN result=pick THEN ROUND(stake * multiplier, 2) - stake ELSE -stake END) FROM bets WHERE owner=accounts.id),0)  , 2) AS total FROM accounts WHERE id=?`).get(id)?.total);
+ return Number(db().prepare(`SELECT ROUND(base + COALESCE((SELECT SUM(CASE WHEN result=pick THEN ROUND(stake * multiplier, 2) - stake ELSE -stake END) FROM bets WHERE owner=accounts.id),0)  , 2) AS total FROM accounts WHERE id=?`).get(id)?.total??0);
 }
 
 

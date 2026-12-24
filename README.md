@@ -14,10 +14,10 @@ Team submissions share a card. Internship steps merge into a display-only card. 
 
 Campus selection supports Khouribga (16), Benguerir (21), Tétouan (55), and Rabat (75). Both feed reads and bet writes validate the selected campus. Promo options come from its complete active roster. The 24-hour betting deadline remains independent of the 72-hour display window.
 
-The personal dashboard at /me shows base Intra balance, available coins, total including reserved stakes, net settled profit, payouts, win/loss counts and bet activity. Earlier bets without timestamps show “Earlier bet”.
+The personal dashboard at /me shows base Intra balance, available balance, total including reserved stakes, net settled profit, payouts, win/loss counts and bet activity. Earlier bets without timestamps show “Earlier bet”.
 
 
-The personal dashboard focuses on wallet balances, payouts, prediction win rate, pending/won/lost counts and bet activity. The Intra wallet and a minimal profile identity (name, login and signed photo reference) share a cached read. Stakes are whole-number amounts from 10 through 30 EC.
+The personal dashboard focuses on wallet balances, payouts, prediction win rate, pending/won/lost counts and bet activity. The Intra wallet and a minimal profile identity (name, login and signed photo reference) share a cached read. Stakes are whole-number amounts from $10 through $30, shown with a dollar sign across the site.
 
 The portfolio dashboard shows realized per-bet returns, settled return on stake, win rate, total staked, average stake and payouts. Pending bets are excluded from realized profit statistics. Historical settled bets without recorded settlement timestamps contribute to totals but are omitted from the chart.
 
